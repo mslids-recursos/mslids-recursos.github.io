@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloween or Day of the Dead? · Ms. Lids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<style>
+:root{--night:#1E1233;--deep:#140B24;--purp:#5B2A86;--mag:#D62E8A;--mari:#F7931E;--turq:#19B3A6;--yel:#FFC93C;--red:#D9283C;--orange:#F27A1A;--light:#FFF6E9;--navy:#1C1F3A;--soft:#D8C8F0;--green:#2A9D5C}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--night);color:#fff;font-family:Lato,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+.papel{display:flex;gap:6px;padding:0 6px;height:44px}
+.papel span{flex:1;position:relative;border-radius:0 0 3px 3px}
+.papel span::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+.papel span::before{content:"• • •";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--night);font-size:14px;letter-spacing:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{width:64px;height:64px;border-radius:50%;background:var(--red);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font:600 13px Oswald,sans-serif;flex:none}
+.kicker{font:600 15px Oswald,sans-serif;letter-spacing:.12em;color:var(--mari);text-transform:uppercase}
+h1{font:700 clamp(40px,8vw,84px)/0.98 Oswald,sans-serif;margin:14px 0;text-transform:uppercase}
+h2{font:700 clamp(26px,4.5vw,40px)/1.05 Oswald,sans-serif;margin:6px 0 18px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:999px;font:600 18px Oswald,sans-serif;letter-spacing:.03em;text-transform:uppercase;background:var(--mari);color:var(--navy);transition:transform .1s}
+.btn:active{transform:scale(.97)} .btn.white{background:#fff;color:var(--navy)} .btn.mag{background:var(--mag);color:#fff} .btn.yel{background:var(--yel);color:var(--navy)} .btn.ghost{background:transparent;color:#fff;border:2px solid var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hidden{display:none!important}
+.light{background:var(--light);color:var(--navy);border-radius:24px;padding:24px}
+.card{background:var(--deep);border-radius:20px;padding:18px 20px}
+.H{background:var(--orange);color:var(--navy)} .D{background:var(--mag);color:#fff} .B{background:var(--turq);color:var(--navy)}
+/* home */
+.flowers{position:relative;height:150px}
+.mg{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--yel) 0 22%,var(--mari) 23% 100%);box-shadow:0 0 0 6px var(--mari) inset}
+/* scoreboard */
+.scores{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.team{background:var(--deep);border:2px solid transparent;border-radius:14px;padding:8px 14px;display:flex;gap:10px;align-items:baseline}
+.team.on{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,201,60,.25)}
+.team b{font:600 16px Oswald,sans-serif} .team span{font:700 24px Oswald,sans-serif;color:var(--yel)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{aspect-ratio:2/1.1;border-radius:18px;font:700 clamp(28px,6vw,52px) Oswald,sans-serif;color:var(--navy);position:relative}
+.tile.used{opacity:.35}
+.tile.used::after{content:attr(data-ans);position:absolute;left:8px;bottom:6px;font:600 11px Lato,sans-serif;letter-spacing:.04em}
+/* question */
+.stmt{background:var(--deep);border:2px solid var(--mari);border-radius:22px;padding:clamp(20px,4vw,40px);font:700 clamp(24px,4.4vw,44px)/1.2 Oswald,sans-serif;text-align:center;margin:14px 0 20px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice{padding:16px 10px;border-radius:999px;font:600 clamp(14px,2.2vw,20px) Oswald,sans-serif;text-transform:uppercase;border:4px solid transparent}
+.choice.sel{border-color:#fff;box-shadow:0 0 0 4px var(--yel)}
+.choices.done .choice:not(.right){opacity:.3}
+.result{margin-top:20px}
+.verdict{display:inline-block;padding:10px 22px;border-radius:999px;font:700 26px Oswald,sans-serif;text-transform:uppercase}
+.say{background:#fff;border:3px solid var(--turq);border-radius:18px;padding:14px 18px;margin-top:14px;font-style:italic;font-size:19px;color:var(--navy)}
+.say small{display:block;font:900 13px Lato,sans-serif;font-style:normal;color:var(--mag);letter-spacing:.08em;margin-bottom:4px}
+.pts{display:grid;gap:8px;margin-top:16px}
+.pt{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;color:var(--navy);border:2px solid #eadff7;text-align:left}
+.pt i{width:28px;height:28px;border-radius:8px;border:3px solid var(--purp);display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.pt.on{border-color:var(--green)} .pt.on i{background:var(--green);border-color:var(--green);color:#fff}
+.pt i::after{content:""} .pt.on i::after{content:"✓"}
+/* lists */
+.vocab{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vi{background:var(--deep);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.vi b{display:block;color:var(--yel)}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;font:600 15px Oswald,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.lang .ln{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.lang .ln .pill{margin:0;min-width:170px;text-align:center}
+.lang .ln div{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 14px;flex:1}
+.lang em{font-style:normal;font-weight:900;color:var(--purp)}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qs div{background:#fff;color:var(--navy);border-radius:16px;padding:14px 16px;font-weight:700;border:3px solid var(--mari)}
+.setup input{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--soft);width:100%;max-width:260px}
+.count button{width:52px;height:52px;border-radius:50%;font:700 22px Oswald,sans-serif;background:var(--deep);color:#fff;border:2px solid var(--soft)}
+.count button.on{background:var(--yel);color:var(--navy);border-color:var(--yel)}
+.winner{font:700 clamp(36px,7vw,72px) Oswald,sans-serif;color:var(--yel);text-transform:uppercase}
+.foot{margin-top:30px;color:var(--soft);font-size:13px}
+@media (max-width:640px){.board{gap:8px}.vocab,.qs{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.lang .ln{flex-direction:column;align-items:stretch}.lang .ln .pill{min-width:0}}
+</style>
+</head>
+<body>
+<div class="papel" id="papel"></div>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="top"><span class="kicker">Comparing &amp; contrasting · B1–B2</span><div class="logo">Ms. Lids</div></div>
+  <h1><span style="color:var(--orange)">Halloween</span><br><span style="font-size:.55em">or</span><br><span style="color:var(--mag)">Day of the Dead?</span></h1>
+  <p style="font-size:22px;color:var(--yel);font-weight:900;margin:0 0 22px">Same or different? A team game to compare two celebrations.</p>
+  <div class="row">
+    <button class="btn" data-go="setup">Play ›</button>
+    <button class="btn white" data-go="how">How to play</button>
+    <button class="btn ghost" data-go="vocab">Vocabulary</button>
+    <button class="btn ghost" data-go="lang">Language</button>
+  </div>
+  <div class="flowers" aria-hidden="true">
+    <div class="mg" style="width:90px;height:90px;left:62%;top:30px"></div>
+    <div class="mg" style="width:60px;height:60px;left:75%;top:70px"></div>
+    <div class="mg" style="width:50px;height:50px;left:54%;top:90px"></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="hidden">
+  <div class="top"><span class="kicker">For the teacher</span><div class="logo">Ms. Lids</div></div>
+  <h2>How to play</h2>
+  <div class="light">
+    <ol style="font-size:19px;line-height:1.5;margin:0;padding-left:22px">
+      <li>Make teams of 3–4 and review the vocabulary and the language for comparing.</li>
+      <li>A team chooses a number. Read the sentence together.</li>
+      <li>The team decides: <b>Halloween, Day of the Dead, or both?</b> Correct answer = 1 point.</li>
+      <li><b>+1 point:</b> a full sentence with <i>both, while, whereas</i> or <i>unlike</i>.</li>
+      <li><b>+1 point:</b> explain the comparison with a cultural example (e.g. colada morada and guaguas de pan in Ecuador).</li>
+      <li>The app keeps the score and changes turns automatically. After the game: discussion questions.</li>
+    </ol>
+  </div>
+  <div class="row" style="margin-top:20px"><button class="btn" data-go="setup">Play ›</button><button class="btn ghost" data-go="home">‹ Home</button></div>
+</section>
+
+<!-- VOCAB -->
+<section id="vocab" class="hidden">
+  <div class="top"><span class="kicker">Before you play</span><div class="logo">Ms. Lids</div></div>
+  <h2>Key vocabulary</h2>
+  <div class="vocab" id="vocabList"></div>
+  <div class="row" style="margin-top:20px"><button class="btn" data-go="lang">Language ›</button><button class="btn ghost" data-back>‹ Back</button></div>
+</section>
+
+<!-- LANGUAGE -->
+<section id="lang" class="hidden">
+  <div class="top"><span class="kicker">Useful language</span><div class="logo">Ms. Lids</div></div>
+  <h2>How to compare and contrast</h2>
+  <div class="light lang">
+    <div class="ln"><span class="pill B">Both</span><div><em>Both</em> Halloween <em>and</em> the Day of the Dead have skulls.</div></div>
+    <div class="ln"><span class="pill D">While / whereas</span><div>On Halloween people hide from spirits, <em>while / whereas</em> on the Day of the Dead they welcome them.</div></div>
+    <div class="ln"><span class="pill H">Unlike</span><div><em>Unlike</em> Halloween, the Day of the Dead has altars.</div></div>
+    <div class="ln"><span class="pill B">Similar to</span><div>Halloween is <em>similar to</em> the Day of the Dead because both have costumes.</div></div>
+    <div class="ln"><span class="pill D">Different from</span><div>The Day of the Dead is <em>different from</em> Halloween because it focuses more on remembering loved ones than on frightening people.</div></div>
+  </div>
+  <div class="row" style="margin-top:20px"><button class="btn" data-go="setup" id="langPlay">Play ›</button><button class="btn ghost" data-back>‹ Back</button></div>
+</section>
+
+<!-- SETUP -->
+<section id="setup" class="hidden setup">
+  <div class="top"><span class="kicker">New game</span><div class="logo">Ms. Lids</div></div>
+  <h2>How many teams?</h2>
+  <div class="row count" id="count"></div>
+  <div id="names" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:22px 0"></div>
+  <div class="row"><button class="btn" id="startGame">Start the game ›</button><button class="btn ghost" data-go="home">‹ Home</button></div>
+</section>
+
+<!-- BOARD -->
+<section id="board" class="hidden">
+  <div class="top"><div><span class="kicker">Choose a number</span><h2 style="margin:4px 0 0">Halloween, Day of the Dead, or both?</h2></div><div class="logo">Ms. Lids</div></div>
+  <div class="scores" id="scores1"></div>
+  <p style="margin:0 0 12px;font-weight:900;color:var(--yel)" id="turnLine"></p>
+  <div class="board" id="tiles"></div>
+  <div class="row" style="margin-top:18px"><button class="btn ghost" data-go="lang">Language help</button><button class="btn ghost" data-go="vocab">Vocabulary</button><button class="btn mag" id="finish">Finish ›</button></div>
+</section>
+
+<!-- QUESTION -->
+<section id="question" class="hidden">
+  <div class="scores" id="scores2"></div>
+  <div class="top"><span class="kicker" id="qNum"></span><div class="logo">Ms. Lids</div></div>
+  <div class="stmt" id="qText"></div>
+  <p style="margin:0 0 10px;font-weight:900;color:var(--soft)" id="qTurn"></p>
+  <div class="choices" id="choices">
+    <button class="choice H" data-c="H">Halloween</button>
+    <button class="choice D" data-c="D">Day of the Dead</button>
+    <button class="choice B" data-c="B">Both</button>
+  </div>
+  <div class="row" style="margin-top:18px" id="revealRow"><button class="btn yel" id="reveal">Reveal ›</button><button class="btn ghost" id="cancelQ">‹ Board</button></div>
+  <div class="result hidden light" id="result">
+    <span class="verdict" id="verdict"></span>
+    <p style="font-size:19px;line-height:1.45;margin:14px 0 0" id="why"></p>
+    <div class="say"><small>SAY IT!</small><span id="model"></span></div>
+    <div class="pts">
+      <button class="pt" data-p="0"><i></i>Correct answer (+1)</button>
+      <button class="pt" data-p="1"><i></i>Comparison sentence with both / while / whereas / unlike (+1)</button>
+      <button class="pt" data-p="2"><i></i>Cultural example (+1)</button>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn mag" id="savePts">Save points &amp; next team ›</button></div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="hidden">
+  <div class="top"><span class="kicker">Final scores</span><div class="logo">Ms. Lids</div></div>
+  <div class="winner" id="winner"></div>
+  <div class="scores" id="scores3" style="margin-top:16px"></div>
+  <h2 style="margin-top:28px">Let’s discuss</h2>
+  <div class="qs" id="qs"></div>
+  <div class="card" style="margin-top:18px">
+    <span class="kicker" style="color:var(--yel)">Ecuador corner</span>
+    <p style="font-size:18px;line-height:1.5;margin:8px 0 0">In Ecuador, November 2nd is <b style="color:var(--mari)">el Día de los Difuntos</b>. Families visit the cemetery and share <b style="color:var(--mag)">colada morada</b> (a thick purple drink made with purple corn and fruits) and <b style="color:var(--turq)">guaguas de pan</b> (sweet bread shaped like a baby — <i>guagua</i> means baby in Kichwa). How is it similar to the Day of the Dead in Mexico?</p>
+  </div>
+  <div class="row" style="margin-top:20px"><button class="btn" data-go="setup">Play again</button><button class="btn ghost" id="backBoard">‹ Board</button><button class="btn ghost" data-go="home">Home</button></div>
+</section>
+
+<p class="foot">Halloween or Day of the Dead? · Ms. Lids · @mslids.recursos · Classroom use only</p>
+</div>
+
+<script>
+const ITEMS=[{"s": "People carve faces into pumpkins.", "a": "H", "why": "Jack-o'-lanterns are a Halloween tradition. On the Day of the Dead, people decorate with marigolds and candles instead.", "model": "On Halloween, people carve pumpkins, whereas on the Day of the Dead, they decorate altars with flowers."}, {"s": "Families build altars with photos of loved ones who have died.", "a": "D", "why": "The altar (ofrenda) has photos, candles, flowers and the favorite food of the person who died.", "model": "Unlike Halloween, the Day of the Dead includes altars with photos of family members."}, {"s": "Skulls and skeletons are everywhere.", "a": "B", "why": "Both use them, but in different ways: on Halloween they are scary, on the Day of the Dead they are colorful and happy.", "model": "Both celebrations use skulls, but on Halloween they are scary, while on the Day of the Dead they are colorful."}, {"s": "Children go from house to house asking for candy.", "a": "H", "why": "This is trick-or-treating. Children say “Trick or treat!” and neighbors give them candy.", "model": "Children go trick-or-treating on Halloween, while on the Day of the Dead, families visit the cemetery."}, {"s": "People decorate with bright orange marigold flowers.", "a": "D", "why": "Marigolds (cempasúchil) are the flower of the Day of the Dead. Tradition says their color and smell guide the spirits home.", "model": "Unlike Halloween, the Day of the Dead uses marigolds to guide the spirits home."}, {"s": "People wear costumes or paint their faces.", "a": "B", "why": "On Halloween, people wear all kinds of costumes. On the Day of the Dead, many people paint their faces like La Catrina.", "model": "Both celebrations include costumes, but Day of the Dead face paint is usually inspired by La Catrina."}, {"s": "It is celebrated at the end of October or the beginning of November.", "a": "B", "why": "Halloween is on October 31st. The Day of the Dead is mainly on November 1st and 2nd.", "model": "Both celebrations take place at about the same time of the year."}, {"s": "Families visit the cemetery to clean and decorate the graves.", "a": "D", "why": "Families spend time at the cemetery, bring flowers and food, and remember their loved ones. People do this in Ecuador on November 2nd, too.", "model": "On the Day of the Dead, families visit the cemetery, whereas on Halloween, people usually go to parties."}, {"s": "Scary costumes, haunted houses, and horror movies are popular parts of this celebration.", "a": "H", "why": "Scary entertainment is a big part of Halloween. The Day of the Dead focuses more on remembering and celebrating loved ones.", "model": "Haunted houses and horror movies are popular on Halloween, whereas the Day of the Dead focuses more on remembering loved ones."}, {"s": "People eat special sweet bread, like pan de muerto or guaguas de pan.", "a": "D", "why": "Pan de muerto is the bread of the Day of the Dead in Mexico. In Ecuador, families eat guaguas de pan with colada morada.", "model": "Unlike Halloween, the Day of the Dead has special breads, like pan de muerto and guaguas de pan."}, {"s": "Its origins include an ancient Celtic festival called Samhain.", "a": "H", "why": "Samhain marked the end of the harvest and the beginning of winter in ancient Ireland and Britain.", "model": "Halloween comes from a Celtic festival, whereas the Day of the Dead comes from Indigenous traditions."}, {"s": "Its origins include Indigenous traditions from Mexico.", "a": "D", "why": "The Day of the Dead mixes Indigenous traditions with the Catholic celebrations of All Saints’ Day and All Souls’ Day.", "model": "The Day of the Dead is different from Halloween because it comes from Indigenous traditions."}, {"s": "According to tradition, the spirits of the dead come back to visit.", "a": "B", "why": "During Samhain, people believed spirits walked the earth, so they wore disguises to hide from them. On the Day of the Dead, families welcome the spirits home. Note: today, most people who celebrate Halloween don’t believe that spirits really come back.", "model": "In both traditions, the spirits come back, but on Halloween people hide from them, while on the Day of the Dead families welcome them."}, {"s": "People decorate with papel picado: colorful paper with cut designs.", "a": "D", "why": "Papel picado hangs over streets, homes and altars during the Day of the Dead. Its bright colors celebrate life.", "model": "Unlike Halloween, the Day of the Dead is decorated with colorful papel picado instead of spider webs and bats."}, {"s": "It is on UNESCO’s list of Intangible Cultural Heritage.", "a": "D", "why": "UNESCO recognized Mexico’s Indigenous festivity dedicated to the dead as part of the cultural heritage of humanity.", "model": "Unlike Halloween, the Day of the Dead is on UNESCO’s list of Intangible Cultural Heritage."}, {"s": "Sugar treats are a big part of the celebration.", "a": "B", "why": "On Halloween, children collect candy. On the Day of the Dead, people make and give sugar skulls (calaveras).", "model": "Both celebrations include special food. However, people usually eat candy on Halloween, whereas in Ecuador, families enjoy colada morada and guaguas de pan."}];
+const NAMES={H:"Halloween",D:"Day of the Dead",B:"Both"};
+const VOCAB=[["Halloween","H",[["jack-o'-lantern","a pumpkin with a carved face and a candle inside"],["trick-or-treating","children go door to door asking for candy"],["costume","clothes to look like someone or something else"],["haunted house","a house where people say there are ghosts"],["Samhain","an ancient Celtic festival, the origin of Halloween"]]],
+ ["Day of the Dead","D",[["altar (ofrenda)","a table with photos, candles, flowers and food for loved ones who died"],["marigold (cempasúchil)","an orange flower; its color and smell guide the spirits"],["sugar skull (calavera)","a decorated skull made of sugar"],["pan de muerto","a sweet bread made for the celebration"],["papel picado","colorful paper with cut designs"],["La Catrina","an elegant skeleton lady, a famous symbol of the day"]]]];
+const QS=["Which celebration do you prefer? Why?","Is Halloween becoming more popular in your country? Is that a good thing?","Why do you think so many cultures have a celebration about the dead?","How do people in your country remember loved ones?","Would you like to visit Mexico for the Day of the Dead? Why or why not?","Should schools celebrate Halloween, the Day of the Dead, or both?"];
+const COLS=["var(--mag)","var(--mari)","var(--turq)","var(--yel)"];
+const $=s=>document.querySelector(s);
+let teams=[],turn=0,used={},cur=null,pick=null,pts=[0,0,0],hist=[],nTeams=2,started=false;
+
+document.getElementById('papel').innerHTML=Array.from({length:12},(_,i)=>`<span style="background:${["#D62E8A","#F7931E","#19B3A6","#FFC93C","#5B2A86","#2A9D5C"][i%6]}"></span>`).join('');
+$('#vocabList').innerHTML=VOCAB.map(([t,c,l])=>`<div><span class="pill ${c}">${t}</span>${l.map(([w,d])=>`<div class="vi"><b>${w}</b>${d}</div>`).join('')}</div>`).join('');
+$('#qs').innerHTML=QS.map((q,i)=>`<div style="border-color:${COLS[i%3]}">${i+1}. ${q}</div>`).join('');
+
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',s.id!==id));if(id!=='vocab'&&id!=='lang')hist.push(id);window.scrollTo(0,0);if(id==='board')renderBoard();}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='setup'&&started&&b.id==='langPlay'){show('board');return}if(g==='setup')renderSetup();show(g)});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(hist[hist.length-1]||'home'));
+
+function renderSetup(){
+  $('#count').innerHTML=[2,3,4,5,6].map(n=>`<button class="${n===nTeams?'on':''}" data-n="${n}">${n}</button>`).join('');
+  $('#count').querySelectorAll('button').forEach(b=>b.onclick=()=>{nTeams=+b.dataset.n;renderSetup()});
+  const old=[...document.querySelectorAll('#names input')].map(i=>i.value);
+  $('#names').innerHTML=Array.from({length:nTeams},(_,i)=>`<label style="font-weight:900">Team ${i+1}<br><input value="${(old[i]||'Team '+(i+1)).replace(/"/g,'&quot;')}" maxlength="18"></label>`).join('');
+}
+$('#startGame').onclick=()=>{teams=[...document.querySelectorAll('#names input')].map((i,k)=>({name:i.value.trim()||'Team '+(k+1),score:0}));turn=0;used={};started=true;show('board')};
+
+function scoresHTML(){return teams.map((t,i)=>`<div class="team ${i===turn?'on':''}"><b>${esc(t.name)}</b><span>${t.score}</span></div>`).join('')}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderBoard(){
+  $('#scores1').innerHTML=scoresHTML();
+  $('#turnLine').textContent=`${teams[turn]?teams[turn].name:''}, it’s your turn!`;
+  $('#tiles').innerHTML=ITEMS.map((it,i)=>{const r=Math.floor(i/4),c=i%4;return `<button class="tile ${used[i]?'used':''}" data-i="${i}" data-ans="${used[i]?NAMES[it.a].toUpperCase():''}" style="background:${COLS[(r+c)%4]};color:${COLS[(r+c)%4]==='var(--mag)'?'#fff':'var(--navy)'}">${i+1}</button>`}).join('');
+  $('#tiles').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(!used[t.dataset.i])openQ(+t.dataset.i)});
+}
+function openQ(i){
+  cur=i;pick=null;pts=[0,0,0];const it=ITEMS[i];
+  $('#qNum').textContent=`Sentence ${i+1}`;$('#qText').textContent=it.s;
+  $('#qTurn').textContent=`${teams[turn].name}: Halloween, Day of the Dead, or both?`;
+  $('#scores2').innerHTML=scoresHTML();
+  document.querySelectorAll('.choice').forEach(c=>c.classList.remove('sel','right'));$('#choices').classList.remove('done');
+  $('#result').classList.add('hidden');$('#revealRow').classList.remove('hidden');
+  document.querySelectorAll('.pt').forEach(p=>p.classList.remove('on'));
+  show('question');
+}
+document.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{if($('#choices').classList.contains('done'))return;pick=c.dataset.c;document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('sel',x===c))});
+$('#reveal').onclick=()=>{
+  const it=ITEMS[cur];$('#choices').classList.add('done');
+  document.querySelectorAll('.choice').forEach(c=>c.classList.toggle('right',c.dataset.c===it.a));
+  const v=$('#verdict');v.className='verdict '+it.a;v.textContent='Answer: '+NAMES[it.a];
+  $('#why').textContent=it.why;$('#model').textContent=it.model;
+  pts=[pick===it.a?1:0,0,0];document.querySelectorAll('.pt').forEach((p,k)=>p.classList.toggle('on',!!pts[k]));
+  $('#revealRow').classList.add('hidden');$('#result').classList.remove('hidden');
+  $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+document.querySelectorAll('.pt').forEach(p=>p.onclick=()=>{const k=+p.dataset.p;pts[k]=pts[k]?0:1;p.classList.toggle('on',!!pts[k])});
+$('#savePts').onclick=()=>{teams[turn].score+=pts.reduce((a,b)=>a+b,0);used[cur]=true;turn=(turn+1)%teams.length;
+  if(Object.keys(used).length===ITEMS.length)endGame();else show('board')};
+$('#cancelQ').onclick=()=>show('board');
+$('#finish').onclick=endGame;$('#backBoard').onclick=()=>show('board');
+function endGame(){
+  const max=Math.max(...teams.map(t=>t.score));const w=teams.filter(t=>t.score===max);
+  $('#winner').textContent=w.length>1?`It’s a tie! ${w.map(t=>t.name).join(' & ')}`:`${w[0].name} wins!`;
+  const prev=turn;turn=-1;$('#scores3').innerHTML=scoresHTML();turn=prev;show('end');
+}
+</script>
+</body>
+</html>
