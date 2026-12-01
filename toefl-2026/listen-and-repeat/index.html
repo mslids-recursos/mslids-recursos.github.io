@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practica Listen and Repeat del TOEFL 2026 gratis · Ms. Lids</title>
+<meta name="description" content="Práctica gratis de la tarea Listen and Repeat del TOEFL iBT 2026: escucha 7 oraciones una vez, repítelas y mira qué palabras te faltaron. Funciona en el navegador.">
+<link rel="canonical" href="https://mslids-recursos.github.io/toefl-2026/listen-and-repeat/">
+<meta property="og:title" content="Practica Listen and Repeat del TOEFL 2026 gratis · Ms. Lids"><meta property="og:description" content="Práctica gratis de la tarea Listen and Repeat del TOEFL iBT 2026: escucha 7 oraciones una vez, repítelas y mira qué palabras te faltaron. Funciona en el navegador."><meta property="og:type" content="website"><meta property="og:url" content="https://mslids-recursos.github.io/toefl-2026/listen-and-repeat/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.lr{max-width:760px}
+.lr .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.lr h2{font-size:1.3rem;margin-bottom:12px}
+.rounds{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.rounds button{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700}
+.rounds button[aria-pressed="true"]{border-color:var(--navy);background:#EEF0F8}
+.rounds small{display:block;font-weight:400;color:var(--muted)}
+.lr .meta{color:var(--muted);font-size:.95rem;margin:6px 0}
+.lr .warn{color:var(--red)}
+.act{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font-family:var(--head);font-weight:600;background:var(--navy);color:#fff}
+.act.alt{background:#EEF0F8;color:var(--navy)}
+.act:disabled{opacity:.45;cursor:default}
+.stage{text-align:center}
+.scene{font-size:3.6rem;line-height:1.2;margin:4px 0}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.cur{background:var(--navy)}.dots i.done{background:var(--teal)}
+.status{color:var(--teal);font-weight:700;min-height:1.6em}
+.timer{font-family:var(--head);font-weight:700;font-size:3rem;color:var(--navy);min-height:3.6rem}
+.live{color:var(--red);font-size:.9rem;min-height:1.2em}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.sent{font-size:1.35rem;line-height:1.6;margin:12px 0}
+.w-ok{color:#1E8E5A}.w-diff{color:#B26A00;border-bottom:3px solid #B26A00}.w-miss{color:var(--red);border-bottom:3px solid var(--red);font-weight:700}
+.legend{font-size:.9rem;color:var(--muted)}
+.result table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left}
+.result td,.result th{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;color:#fff;font-size:.85rem}
+.result textarea{width:100%;height:120px;font:inherit;font-size:.9rem;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><span class="badge">Ms. Lids</span>Ms. Lids</a>
+<nav class="site-nav" aria-label="Principal"><a href="/#hojas">Hojas gratis</a><a href="/toefl-2026/">TOEFL 2026</a><a href="/#juegos">Juegos</a><a href="/#packs">Packs</a><a href="https://mslidsrecursos.gumroad.com">Tienda</a></nav>
+</div></header>
+<main class="res">
+<div class="wrap">
+<p class="crumbs"><a href="/">Inicio</a> / <a href="/toefl-2026/">TOEFL 2026</a> / Listen and Repeat</p>
+<div class="res-head"><h1>Practica Listen and Repeat</h1><p>Escucha cada oración una sola vez, repítela después del pitido y mira qué palabras te faltaron. Son 7 oraciones, de cortas a largas, como en el TOEFL iBT 2026.</p></div>
+<div class="lr">
+<div id="setup" class="card">
+<h2>Elige una ronda</h2>
+<div class="rounds" id="rounds" role="group" aria-label="Rondas"></div>
+<p class="meta">Cada día se marca una ronda distinta. Puedes hacer la de hoy o cualquier otra.</p>
+<p class="meta">Usa audífonos si puedes, para que la página escuche tu voz y no el parlante. Permite el micrófono cuando el navegador lo pida.</p>
+<p class="meta" id="srNote"></p>
+<p class="meta warn hide" id="warn"></p>
+<button class="act" id="go" disabled>Empezar</button>
+<details style="margin-top:16px"><summary>Tips para esta tarea</summary>
+<ul class="meta"><li>Repite por bloques de sentido, no palabra por palabra.</li><li>Cuida las palabras pequeñas: a, the, la s y la ed finales.</li><li>Primero escucha, después mira: puedes cerrar los ojos.</li><li>Practica un poco cada día y anota las palabras que se te escapan.</li></ul></details>
+</div>
+<div id="spk" class="card stage hide">
+<h2 id="spkTitle"></h2>
+<div class="dots" id="dots"></div>
+<div class="scene" id="scene" aria-hidden="true"></div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="timer" id="timer"></div><div class="live" id="live"></div>
+<div class="btns"><button class="act" id="play">Escuchar oración</button><button class="act alt" id="next" disabled>Siguiente oración</button></div>
+<div class="sent" id="sent"></div>
+<div id="check" class="hide"><p class="meta" id="heard"></p><p class="meta" id="fix"></p><p class="legend">Verde: correcta · Naranja: sonó distinta · Rojo: faltó</p></div>
+<p class="meta" id="info"></p>
+<div id="done" class="result hide"><h2>Ronda terminada</h2><p id="score"></p><div id="table"></div>
+<p class="meta">Copia esto en tu registro de errores. Las palabras que más se te escapan son las que debes practicar mañana.</p>
+<textarea id="log" readonly aria-label="Registro de errores"></textarea>
+<div class="btns"><button class="act alt" id="copy">Copiar mi registro de errores</button><button class="act alt" id="again">Elegir otra ronda</button></div></div>
+</div>
+<p class="meta">Oraciones originales de Ms. Lids, con el formato de la tarea Listen and Repeat del TOEFL iBT 2026 (siete oraciones, cada vez más largas). La voz es la del navegador de tu dispositivo, así que puede sonar distinta según el equipo. Es solo práctica: no se guarda ni se califica nada. Cuando la revisión automática está activa, tu navegador envía tu voz a su servicio de reconocimiento para convertirla en texto.</p>
+</div></div></main>
+<script>
+const DATA={"biblioteca": {"title": "Biblioteca", "en": "Library", "pic": "📚", "sents": ["The library closes at midnight.", "Please return your books before Friday.", "Group study rooms can be reserved at the front desk.", "You can print up to fifty pages for free each week.", "Laptops are available to borrow for four hours at a time.", "The quiet floor is on the third level, so please keep your phone on silent.", "If you need help finding articles for your research paper, ask a librarian at the information desk."]}, "cafeteria": {"title": "Cafetería", "en": "Cafeteria", "pic": "🥗", "sents": ["Lunch is served until two thirty.", "The salad bar is closed for cleaning.", "Students can pay with cash, a credit card, or their meal plan.", "Vegetarian options are marked with a green label on the menu.", "Please put your trays on the shelf next to the exit.", "On weekends, the cafeteria opens later and only serves breakfast until eleven.", "If you have a food allergy, please tell the staff before you order so they can help you."]}, "registro": {"title": "Oficina de registro", "en": "Registrar's Office", "pic": "🗂️", "sents": ["Registration opens next Monday.", "You can change your schedule online.", "Please check your email for your official class schedule.", "The last day to drop a class without a penalty is next Friday.", "Transcripts can be requested online and usually arrive within five days.", "Students who want to take more than eighteen credits need permission from an advisor.", "If a class is already full, you can join the waiting list and the system will email you when a seat opens."]}, "deportes": {"title": "Centro deportivo", "en": "Sports Center", "pic": "🏊", "sents": ["The pool opens at six.", "Lockers are available near the main entrance.", "Yoga classes are free for students on Tuesday evenings.", "Please bring a towel and your student card to every visit.", "The basketball courts are closed this weekend for a tournament.", "New members must watch a short safety video before they use the weight room.", "If you want to join a team, sign up at the front desk before the end of the month."]}};
+const KEYS=Object.keys(DATA);const SECS=[8,8,10,10,10,12,12];
+let setK=null,i=0,heard='',rec=null,useAuto=false,timer=null,res={},ac=null;
+const $=id=>document.getElementById(id);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function show(id){['setup','spk'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+const today=Math.floor(Date.now()/86400000);const todayK=KEYS[today%KEYS.length];
+KEYS.forEach(k=>{const b=document.createElement('button');b.type='button';b.id='s_'+k;b.setAttribute('aria-pressed','false');b.innerHTML=DATA[k].pic+' '+DATA[k].title+(k===todayK?' <small>Ronda de hoy</small>':' <small>'+DATA[k].en+'</small>');b.onclick=()=>pick(k);$('rounds').appendChild(b)});
+function pick(k){setK=k;KEYS.forEach(x=>$('s_'+x).setAttribute('aria-pressed',x===k?'true':'false'));$('go').disabled=false}
+pick(todayK);
+$('srNote').textContent=SR?'La revisión automática funciona en este navegador.':'Este navegador no puede escucharte, así que verás cada oración al final de tu turno para revisarte tú. Para la revisión automática usa Chrome o Edge en una computadora.';
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
+function dots(cur){const el=$('dots');el.innerHTML='';for(let j=0;j<7;j++){const d=document.createElement('i');if(j<cur)d.className='done';else if(j===cur)d.className='cur';el.appendChild(d)}}
+const NUM={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',11:'eleven',12:'twelve',13:'thirteen',14:'fourteen',15:'fifteen',16:'sixteen',17:'seventeen',18:'eighteen',19:'nineteen',20:'twenty',30:'thirty',40:'forty',50:'fifty',60:'sixty'};
+function norm(t){return t.toLowerCase().replace(/[’]/g,"'").replace(/(\d+):(\d+)/g,'$1 $2').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).map(w=>NUM[w]||w)}
+function lev(a,b){const m=a.length,n=b.length,d=[];for(let x=0;x<=m;x++){d[x]=[x];for(let y=1;y<=n;y++)d[x][y]=x?0:y}for(let x=1;x<=m;x++)for(let y=1;y<=n;y++)d[x][y]=Math.min(d[x-1][y]+1,d[x][y-1]+1,d[x-1][y-1]+(a[x-1]===b[y-1]?0:1));return d[m][n]}
+function similar(a,b){if(a===b)return true;if(a.length>=3&&b.length>=3&&(a.startsWith(b)||b.startsWith(a)))return true;return Math.min(a.length,b.length)>=4&&lev(a,b)<=2}
+function compare(sentence,said){const shown=sentence.split(' ');const T=shown.map(w=>norm(w).join(' '));const H=norm(said);const m=T.length,n=H.length,L=[];for(let x=0;x<=m;x++)L[x]=new Array(n+1).fill(0);
+ for(let x=m-1;x>=0;x--)for(let y=n-1;y>=0;y--)L[x][y]=T[x]===H[y]?L[x+1][y+1]+1:Math.max(L[x+1][y],L[x][y+1]);
+ const r=shown.map(w=>({w:w,st:'miss',said:''}));const used=new Array(n).fill(false);let x=0,y=0;
+ while(x<m&&y<n){if(T[x]===H[y]){r[x].st='ok';used[y]=true;x++;y++}else if(L[x+1][y]>=L[x][y+1])x++;else y++}
+ for(let a=0;a<m;a++){if(r[a].st!=='miss')continue;for(let q=0;q<n;q++){if(used[q])continue;if(similar(T[a],H[q])){r[a].st='diff';r[a].said=H[q];used[q]=true;break}}}return r}
+function clean(w){return w.replace(/[.,!?]/g,'')}
+function speak(text,done){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.95;const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));const pref=v.find(x=>/google|natural|aria|jenny|samantha/i.test(x.name))||v[0];if(pref)u.voice=pref;
+ let fired=false;const fin=()=>{if(!fired){fired=true;done()}};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(()=>{if(!fired&&!speechSynthesis.speaking)fin()},text.length*180+3000)}catch(e){done()}}
+function startRec(){heard='';rec=null;if(!useAuto)return;try{rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;let fin='';
+ rec.onresult=e=>{let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const q=e.results[k];if(q.isFinal)fin+=' '+q[0].transcript;else tmp+=' '+q[0].transcript}heard=(fin+' '+tmp).trim();$('live').textContent='Escuchando…'};
+ rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){useAuto=false;$('live').textContent='Micrófono bloqueado'}};rec.start()}catch(e){rec=null;useAuto=false}}
+function showResult(){const sent=DATA[setK].sents[i];const said=heard.trim();
+ if(!useAuto||!said){$('sent').textContent=sent;$('status').textContent=useAuto?'No te escuché. Revisa el micrófono y habla un poco más fuerte.':'Se acabó el tiempo. Lee la oración y revísate.';res[i]={sent:sent,ok:0,total:sent.split(' ').length,miss:[],heard:false};return}
+ const r=compare(sent,said);$('sent').innerHTML=r.map(x=>'<span class="w-'+x.st+'">'+x.w+'</span>').join(' ');
+ const ok=r.filter(x=>x.st==='ok').length,diff=r.filter(x=>x.st==='diff'),miss=r.filter(x=>x.st==='miss');
+ $('check').classList.remove('hide');$('heard').textContent='La página escuchó: '+said;
+ $('fix').textContent=((!diff.length&&!miss.length)?'¡Todas las palabras coinciden!':ok+' de '+r.length+' palabras coinciden. '+(miss.length?'Faltaron (rojo): '+miss.map(x=>clean(x.w)).join(', ')+'. ':'')+(diff.length?'Sonaron distinto (naranja): '+diff.map(x=>clean(x.w)+' (se oyó: '+x.said+')').join(', ')+'. Revisa la s y la ed finales.':''))+' La página puede equivocarse: si sabes que lo dijiste bien, confía en tu oído.';
+ res[i]={sent:sent,ok:ok,total:r.length,miss:r.filter(x=>x.st!=='ok').map(x=>clean(x.w)),heard:true};$('status').textContent='Se acabó el tiempo. Esto es lo que escuchó la página:'}
+function finishTurn(){$('live').textContent='';if(useAuto&&rec){let d=false;const go=()=>{if(d)return;d=true;showResult();enableNext()};rec.onend=go;try{rec.stop()}catch(e){go()}setTimeout(go,1800)}else{showResult();enableNext()}}
+function enableNext(){$('next').disabled=false;$('next').textContent=i<6?'Siguiente oración':'Ver resultado'}
+function startRound(){show('spk');$('done').classList.add('hide');$('play').classList.remove('hide');$('next').classList.remove('hide');$('spkTitle').textContent=DATA[setK].pic+' '+DATA[setK].title+' · '+DATA[setK].en;res={};i=0;render()}
+function render(){$('scene').textContent=DATA[setK].pic;$('sent').textContent='';$('check').classList.add('hide');dots(i);$('status').textContent='Oración '+(i+1)+' de 7';$('timer').textContent='';$('info').textContent='Tendrás '+SECS[i]+' segundos para repetirla. Solo la escuchas una vez.';$('play').disabled=false;$('next').disabled=true}
+$('go').onclick=async()=>{useAuto=!!SR;$('warn').classList.add('hide');
+ if(useAuto){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}catch(e){useAuto=false;$('warn').textContent='El micrófono está bloqueado, así que la revisión automática no funcionará. Verás cada oración después de repetirla.';$('warn').classList.remove('hide')}}
+ startRound()};
+$('play').onclick=()=>{$('play').disabled=true;$('info').textContent='';$('status').textContent='Escucha…';$('timer').textContent='';
+ speak(DATA[setK].sents[i],()=>{beep();startRec();$('status').textContent='Repite ahora';let t=SECS[i];$('timer').textContent=t;timer=setInterval(()=>{t--;$('timer').textContent=t>0?t:'';if(t<=0){clearInterval(timer);finishTurn()}},1000)})};
+$('next').onclick=()=>{if(i<6){i++;render()}else finish()};
+function finish(){['scene','sent','status','timer','info'].forEach(x=>$(x).textContent='');$('check').classList.add('hide');$('dots').innerHTML='';$('play').classList.add('hide');$('next').classList.add('hide');$('done').classList.remove('hide');
+ const heardAny=Object.values(res).some(x=>x.heard);const ok=Object.values(res).reduce((a,x)=>a+x.ok,0),tot=Object.values(res).reduce((a,x)=>a+x.total,0);
+ $('score').textContent=heardAny?('Palabras correctas: '+ok+' de '+tot+'.'):'Esta vez no hubo revisión automática. Compara las oraciones con lo que dijiste.';
+ let rows='',log=[];const d=new Date().toLocaleDateString();
+ for(let j=0;j<7;j++){const x=res[j];if(!x)continue;rows+='<tr><td>'+(j+1)+'</td><td>'+x.sent+'</td><td>'+(x.heard?(x.miss.length?'<span class="tag" style="background:#B26A00">Revisa: '+x.miss.join(', ')+'</span>':'<span class="tag" style="background:#1E8E5A">Perfecta</span>'):'')+'</td></tr>';if(x.miss.length)log.push((j+1)+': '+x.miss.join(', '))}
+ $('table').innerHTML='<table><thead><tr><th>#</th><th>Oración</th><th>Resultado</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ $('log').value=d+' · Listen and Repeat ('+DATA[setK].en+')\n'+(log.length?log.join('\n'):'Todas las palabras correctas.')+'\nVoy a practicar: '}
+$('copy').onclick=()=>{$('log').select();try{navigator.clipboard.writeText($('log').value)}catch(e){document.execCommand('copy')}$('copy').textContent='Copiado'};
+$('again').onclick=()=>{$('copy').textContent='Copiar mi registro de errores';show('setup')};
+</script>
+<footer class="site-foot"><div class="wrap">© 2026 Ms. Lids · Recursos hechos por una profe de inglés. Para usar en tu propia clase. · <a href="https://www.tiktok.com/@mslids.recursos">TikTok</a> · <a href="https://www.instagram.com/mslids.recursos/">Instagram</a> · <a href="https://mslidsrecursos.gumroad.com">Tienda</a></div></footer>
+</body></html>
